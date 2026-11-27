@@ -44,34 +44,67 @@
       color: var(--tx);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      padding: 2rem 1rem;
-      max-width: 680px;
+      padding: 3rem 1.5rem;
+      max-width: 960px;
       margin: 0 auto;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    header {
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--ui-2);
-      padding-bottom: 1.5rem;
+    /* Two-Column Page Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 3rem;
+      align-items: start;
     }
 
-    .header-top {
+    /* Left Column: Sticky Profile Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 2.5rem;
+      background: var(--bg-2);
+      border: 1px solid var(--ui-2);
+      border-radius: 10px;
+      padding: 1.25rem;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.25rem;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    h1 { font-size: 1.75rem; color: var(--tx); font-weight: 600; }
-    
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--ui);
+    }
+
+    .sidebar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--tx-2);
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--ui-2);
+    }
+
     /* Toggle Button */
     .theme-toggle {
-      background: var(--bg-2);
+      width: 100%;
+      background: var(--bg);
       color: var(--tx);
       border: 1px solid var(--ui-2);
-      padding: 0.35rem 0.75rem;
-      border-radius: 4px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
       font-size: 0.85rem;
       cursor: pointer;
       font-family: inherit;
@@ -81,7 +114,19 @@
       background: var(--ui);
     }
 
-    .subtitle { color: var(--cyan); font-weight: 500; font-size: 1rem; margin-bottom: 0.75rem; }
+    /* Right Column: Main Content */
+    .main-content {
+      min-width: 0;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--ui-2);
+      padding-bottom: 1.5rem;
+    }
+
+    h1 { font-size: 2rem; color: var(--tx); font-weight: 600; line-height: 1.2; margin-bottom: 0.35rem; }
+    .subtitle { color: var(--cyan); font-weight: 500; font-size: 1.05rem; margin-bottom: 0.85rem; }
     .bio { color: var(--tx-2); font-size: 0.95rem; }
 
     /* Sections */
@@ -98,9 +143,9 @@
 
     /* Experience List */
     .item { margin-bottom: 1.25rem; }
-    .item-header { display: flex; justify-content: space-between; align-items: baseline; }
+    .item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
     .item-title { font-weight: 600; color: var(--tx); }
-    .item-date { font-size: 0.85rem; color: var(--tx-3); }
+    .item-date { font-size: 0.85rem; color: var(--tx-3); flex-shrink: 0; }
     .item-sub { font-size: 0.9rem; color: var(--orange); margin-bottom: 0.25rem; }
     .item-desc { font-size: 0.9rem; color: var(--tx-2); }
 
@@ -127,8 +172,8 @@
     .tags { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
     .tag {
       font-size: 0.75rem;
-      background: var(--ui-2); /* Changed from var(--ui) to var(--ui-2) */
-      color: var(--tx);        /* Changed to main text color for stronger contrast */
+      background: var(--ui-2);
+      color: var(--tx);
       padding: 0.1rem 0.4rem;
       border-radius: 3px;
     }
@@ -136,118 +181,159 @@
     /* Links */
     a { color: var(--magenta); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .links { display: flex; gap: 1rem; font-size: 0.9rem; }
+
+    /* Mobile adjustment */
+    @media (max-width: 740px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .profile-photo {
+        width: 110px;
+        height: 110px;
+      }
+      .sidebar-details {
+        flex: 1;
+        min-width: 180px;
+      }
+      .sidebar-links {
+        flex-direction: row;
+        gap: 1rem;
+        border-top: none;
+        padding-top: 0.35rem;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-top">
-      <h1 id="name">Gregory Moulkiotis</h1>
+  <div class="layout">
+    <!-- Left Column: Photo, Quick Info & Links -->
+    <aside class="sidebar">
+      <img src="photo.jpg" alt="Gregory Moulkiotis" class="profile-photo" />
+      <div class="sidebar-details">
+        <div class="sidebar-info">
+          <span>📍 Athens, Greece</span>
+          <span>💼 SWE @ Intracom Telecom</span>
+          <span>🎓 BS/MS @ CS</span>
+        </div>
+        <div class="sidebar-links">
+          <a href="https://github.com/gmoulk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/grigoris-moulkiotis-48507a250/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <!-- <a href="mailto:your.email@example.com">Email ↗</a> -->
+        </div>
+      </div>
       <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌙 Dark</button>
-    </div>
-    <div class="subtitle">Software Engineer • BS / MS in Computer Science</div>
-    <p class="bio">
-        I am a software engineer at Intracom Telecom building full-stack applications for telecommunications services. 
-        In my free time, I enjoy digging into machine learning architectures and low-level computer systems.
-    </p>
-  </header>
+    </aside>
 
-    <section>
+    <!-- Right Column: Main Content -->
+    <main class="main-content">
+      <header>
+        <h1 id="name">Gregory Moulkiotis</h1>
+        <!-- <div class="subtitle">Software Engineer • BS / MS in Computer Science</div> -->
+        <p class="bio">
+          I am a software engineer at Intracom Telecom building full-stack applications for telecommunications services. 
+          In my free time, I enjoy digging into machine learning architectures and low-level computer systems.
+        </p>
+      </header>
+
+      <section>
         <h2>Experience</h2>
-        
         <div class="item">
-            <div class="item-header">
+          <div class="item-header">
             <span class="item-title">Software Engineer</span>
             <span class="item-date">2024 – Present</span>
-            </div>
-            <div class="item-sub">Intracom Telecom • Athens, Greece</div>
-            <ul class="item-desc" style="padding-left: 1.2rem; margin-top: 0.3rem;">
+          </div>
+          <div class="item-sub">Intracom Telecom • Athens, Greece</div>
+          <ul class="item-desc" style="padding-left: 1.2rem; margin-top: 0.3rem;">
             <li>Engineered full-stack telecom services utilizing React and Angular on the frontend and Spring Boot on the backend.</li>
             <li>Authored automated data migration scripts to ensure seamless database schema transitions during major service upgrades.</li>
             <li>Integrated Identity and Access Management (IAM) systems to strengthen authentication and role-based authorization across core services.</li>
-            </ul>
+          </ul>
         </div>
-    </section>
+      </section>
 
-    <section>
+      <section>
         <h2>Education</h2>
         <div class="item">
-        <div class="item-header">
+          <div class="item-header">
             <span class="item-title">M.S. in Computer Science</span>
             <span class="item-date">2024 – 2026</span>
-        </div>
-        <div class="item-sub">University of Athens</div>
-        <p class="item-desc">Specialization in Machine Learning and Database Systems.</p>
-        <p class="item-desc" style="margin-top: 0.25rem;">
+          </div>
+          <div class="item-sub">University of Athens</div>
+          <p class="item-desc">Specialization in Machine Learning and Database Systems.</p>
+          <p class="item-desc" style="margin-top: 0.25rem;">
             <strong>M.S. Thesis:</strong> <em>"Use Of Transformers and Reinforcement Learning with Imitation Learning for MAPF"</em> (Advisor: Prof. Panagiotis Stamatopoulos)
             <a href="ms_thesis_moulkiotis.pdf" target="_blank" class="pdf-link">[PDF]</a>
-        </p>
+          </p>
         </div>
         <div class="item">
-        <div class="item-header">
+          <div class="item-header">
             <span class="item-title">B.S. in Informatics and Telecommunications</span>
             <span class="item-date">2019 – 2024</span>
-        </div>
-        <div class="item-sub">University of Athens</div>
-        <p class="item-desc" style="margin-top: 0.25rem;">
+          </div>
+          <div class="item-sub">University of Athens</div>
+          <p class="item-desc" style="margin-top: 0.25rem;">
             <strong>B.S. Thesis:</strong> <em>"Enhanced Techniques for Testing x86 and RISC-V CPUs Against Speculation Contracts"</em> (Advisor: Prof. Vasileios Karakostas)
             <a href="bs_thesis_moulkiotis.pdf" target="_blank" class="pdf-link">[PDF]</a>
-        </p>
+          </p>
         </div>
-    </section>
+      </section>
 
-  <section>
-    <h2>Featured Projects</h2>
-    <div class="project-card">
-        <a href="https://github.com/gmoulk/DistrLogDB" class="project-title" target="_blank">DistrLogDB →</a>
-        <p class="item-desc">
+      <section>
+        <h2>Featured Projects</h2>
+        <div class="project-card">
+          <a href="https://github.com/gmoulk/DistrLogDB" class="project-title" target="_blank">DistrLogDB →</a>
+          <p class="item-desc">
             A distributed logging database backend designed for high-throughput log ingestion and query processing, built on top of MongoDB. Focuses on scalable log storage and efficient indexing for system telemetry.
-        </p>
-        <div class="tags">
+          </p>
+          <div class="tags">
             <span class="tag">FastAPI</span>
             <span class="tag">MongoDB</span>
             <span class="tag">Distributed Databases</span>
             <span class="tag">Log Management</span>
+          </div>
         </div>
-    </div>
-    <div class="project-card">
-        <a href="https://github.com/gmoulk/Eclass-vulnerability-research" class="project-title" target="_blank">Eclass Vulnerability Research →</a>
-        <p class="item-desc">
+        <div class="project-card">
+          <a href="https://github.com/gmoulk/Eclass-vulnerability-research" class="project-title" target="_blank">Eclass Vulnerability Research →</a>
+          <p class="item-desc">
             Security analysis and vulnerability research on the Open eClass LMS platform. Demonstrates exploit vectors, root-cause analysis, and recommended remediations for identified web application flaws.
-        </p>
-        <div class="tags">
+          </p>
+          <div class="tags">
             <span class="tag">Security Research</span>
             <span class="tag">Web Security</span>
             <span class="tag">Vulnerability Assessment</span>
             <span class="tag">PHP</span>
             <span class="tag">JavaScript</span>
+          </div>
         </div>
-    </div>
 
-    <div class="project-card">
-        <a href="https://github.com/gmoulk/LightweightRLMAPF/tree/main" class="project-title" target="_blank">Lightweight RL-MAPF →</a>
-        <p class="item-desc">
+        <div class="project-card">
+          <a href="https://github.com/gmoulk/LightweightRLMAPF/tree/main" class="project-title" target="_blank">Lightweight RL-MAPF →</a>
+          <p class="item-desc">
             M.S. Thesis codebase: A communication-enhanced Transformer policy trained via A2C, Imitation Learning, and automated Curriculum Learning for Multi-Agent Pathfinding. Paired with a FastAPI inference backend and an interactive React map visualizer.
-        </p>
-        <div class="tags">
+          </p>
+          <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">PyTorch</span>
             <span class="tag">Transformers</span>
             <span class="tag">Reinforcement Learning</span>
             <span class="tag">FastAPI</span>
             <span class="tag">React</span>
+          </div>
         </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Connect</h2>
-    <div class="links">
-      <a href="https://github.com/gmoulk" target="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/grigoris-moulkiotis-48507a250/" target="noopener noreferrer">LinkedIn</a>
-    </div>
-  </section>
+      </section>
+    </main>
+  </div>
 
   <script>
     const themeBtn = document.getElementById('themeBtn');
