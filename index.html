@@ -97,17 +97,18 @@
       border-top: 1px solid var(--ui-2);
     }
 
-    /* Toggle Button */
+    /* Top-Right Single Cycle Theme Button */
     .theme-toggle {
-      width: 100%;
-      background: var(--bg);
+      background: var(--bg-2);
       color: var(--tx);
       border: 1px solid var(--ui-2);
-      padding: 0.45rem 0.75rem;
+      padding: 0.35rem 0.75rem;
       border-radius: 6px;
       font-size: 0.85rem;
       cursor: pointer;
       font-family: inherit;
+      font-weight: 500;
+      flex-shrink: 0;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .theme-toggle:hover {
@@ -125,7 +126,15 @@
       padding-bottom: 1.5rem;
     }
 
-    h1 { font-size: 2rem; color: var(--tx); font-weight: 600; line-height: 1.2; margin-bottom: 0.35rem; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 { font-size: 2rem; color: var(--tx); font-weight: 600; line-height: 1.2; }
     .subtitle { color: var(--cyan); font-weight: 500; font-size: 1.05rem; margin-bottom: 0.85rem; }
     .bio { color: var(--tx-2); font-size: 0.95rem; }
 
@@ -232,14 +241,15 @@
           <!-- <a href="mailto:your.email@example.com">Email ↗</a> -->
         </div>
       </div>
-      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌙 Dark</button>
     </aside>
 
     <!-- Right Column: Main Content -->
     <main class="main-content">
       <header>
-        <h1 id="name">Gregory Moulkiotis</h1>
-        <!-- <div class="subtitle">Software Engineer • BS / MS in Computer Science</div> -->
+        <div class="header-top">
+          <h1 id="name">Gregory Moulkiotis</h1>
+          <button class="theme-toggle" id="themeBtn" aria-label="Cycle theme" title="Click to switch theme">💻 System</button>
+        </div>
         <p class="bio">
           I am a software engineer at Intracom Telecom building full-stack applications for telecommunications services. 
           In my free time, I enjoy digging into machine learning architectures and low-level computer systems.
@@ -337,24 +347,42 @@
 
   <script>
     const themeBtn = document.getElementById('themeBtn');
-    
-    // Check saved local preference, default to light
-    const savedTheme = localStorage.getItem('theme') || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
+    const modes = ['system', 'light', 'dark'];
+    const labels = {
+      system: '💻 System',
+      light: '☀️ Light',
+      dark: '🌙 Dark'
+    };
 
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
-      themeBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    let currentMode = localStorage.getItem('themePreference') || 'system';
+    if (!modes.includes(currentMode)) currentMode = 'system';
+
+    function applyTheme(mode) {
+      currentMode = mode;
+      const resolvedTheme = mode === 'system'
+        ? (systemMedia.matches ? 'dark' : 'light')
+        : mode;
+
+      document.documentElement.setAttribute('data-theme', resolvedTheme);
+      localStorage.setItem('themePreference', mode);
+      themeBtn.textContent = labels[mode];
     }
 
-    // Initial setup
-    setTheme(savedTheme);
+    // Initialize theme
+    applyTheme(currentMode);
 
-    // Toggle button handler
+    // Cycle through System -> Light -> Dark on click
     themeBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      const nextIndex = (modes.indexOf(currentMode) + 1) % modes.length;
+      applyTheme(modes[nextIndex]);
+    });
+
+    // Update live if OS theme changes while in 'system' mode
+    systemMedia.addEventListener('change', () => {
+      if (currentMode === 'system') {
+        applyTheme('system');
+      }
     });
   </script>
 </body>
